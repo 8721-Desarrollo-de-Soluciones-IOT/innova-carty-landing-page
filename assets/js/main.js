@@ -72,7 +72,7 @@
   document.querySelectorAll('main section[id]').forEach((s) => observer.observe(s));
 
   // ---- Benefits tabs (mobile only; desktop shows both cards) ----
-  const tabs = $$('.segmented [role="tab"]');
+  const tabs = $$('.segmented [role=\"tab\"]');
   const mobile = window.matchMedia('(max-width: 760px)');
   function showPanel(id) {
     tabs.forEach((tab) => {
@@ -82,19 +82,22 @@
     });
   }
   tabs.forEach((tab) => tab.addEventListener('click', () => showPanel(tab.getAttribute('aria-controls'))));
-  mobile.addEventListener('change', () => showPanel($('.segmented [aria-selected="true"]').getAttribute('aria-controls')));
+  mobile.addEventListener('change', () => showPanel($('.segmented [aria-selected=\"true\"]').getAttribute('aria-controls')));
   showPanel('seg-shoppers');
 
   // ---- Product video ----
-  $('[data-video]').addEventListener('click', (e) => {
-    if (!cfg.productVideoUrl) { toast(t('toast.video')); return; }
-    const frame = document.createElement('iframe');
-    frame.src = cfg.productVideoUrl + (cfg.productVideoUrl.includes('?') ? '&' : '?') + 'autoplay=1';
-    frame.title = 'Innova Carty';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-    frame.allowFullscreen = true;
-    e.currentTarget.closest('.video').append(frame);
-  });
+  const videoBtn = $('[data-video]');
+  if (videoBtn) {
+    videoBtn.addEventListener('click', (e) => {
+      if (!cfg.productVideoUrl) { toast(t('toast.video')); return; }
+      const frame = document.createElement('iframe');
+      frame.src = cfg.productVideoUrl + (cfg.productVideoUrl.includes('?') ? '&' : '?') + 'autoplay=1';
+      frame.title = 'Innova Carty';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      e.currentTarget.closest('.video').append(frame);
+    });
+  }
 
   // ---- Store badges (app not published yet) ----
   $$('.store').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast(t('toast.store')); }));
