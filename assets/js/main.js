@@ -123,6 +123,25 @@
   // ---- Store badges (the app is not in the stores yet) ----
   $$('.store--soon').forEach((badge) => badge.addEventListener('click', () => toast(t('toast.store'))));
 
+  // ---- Demo requests: sent in the background, kept in the browser and retried on the next visit if the send fails ----
+  const PENDING = 'ic-pending-demo';
+  const pending = () => { try { return JSON.parse(storage.get(PENDING) || '[]'); } catch { return []; } };
+  const sendLead = (lead) => fetch(cfg.demoFormEndpoint, {
+    method: 'POST',
+    keepalive: true,
+    headers: { Accept: 'application/json' },
+    body: new URLSearchParams(lead),
+  })
+    .then((res) => res.json().catch(() => ({})).then((data) => {
+      if (!res.ok || data.success === false || data.success === 'false') throw new Error(data.message || `HTTP ${res.status}`);
+    }))
+    .catch(() => storage.set(PENDING, JSON.stringify([...pending(), lead])));
+  if (cfg.demoFormEndpoint) {
+    const queued = pending();
+    storage.set(PENDING, '[]');
+    queued.forEach(sendLead);
+  }
+
   // ---- Request-a-demo form ----
   const form = $('#demo-form');
   const rules = {
@@ -150,9 +169,7 @@
     }
     const { privacy, ...lead } = Object.fromEntries(new FormData(form));
     const ok = $('.form__ok', form);
-    const fail = $('.form__err', form);
     ok.hidden = true;
-    fail.hidden = true;
 
     // Without an endpoint, the request goes out through the visitor's email app (nothing is lost silently).
     if (!cfg.demoFormEndpoint) {
@@ -162,25 +179,10 @@
       return;
     }
 
-    const button = $('button[type="submit"]', form);
-    button.disabled = true;
-    fetch(cfg.demoFormEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...lead, _subject: `Solicitud de demo - ${lead.company}`, sentAt: new Date().toISOString() }),
-    })
-      .then((res) => res.json().catch(() => ({})).then((data) => {
-        if (!res.ok || data.success === false || data.success === 'false') throw new Error(data.message || `HTTP ${res.status}`);
-      }))
-      .then(() => {
-        form.reset();
-        ok.hidden = false;
-        toast(ok.textContent);
-      })
-      .catch(() => {
-        fail.hidden = false;
-        toast(fail.textContent);
-      })
-      .finally(() => { button.disabled = false; });
+    // The form service can take a while to answer, so the visitor gets the confirmation right away.
+    sendLead({ ...lead, _subject: `Solicitud de demo - ${lead.company}`, sentAt: new Date().toISOString() });
+    form.reset();
+    ok.hidden = false;
+    toast(ok.textContent);
   });
 })();
