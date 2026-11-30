@@ -95,7 +95,6 @@ window.IC_I18N = {
     'f.privacy': 'I accept the <a href="privacy.html">Privacy Policy</a>',
     'f.privacy.err': 'You must accept the Privacy Policy',
     'f.ok': 'Thank you! We received your request and will contact you within 48 hours.',
-    'f.fail': 'We could not send your request. Try again or email us.',
     'f.mail': 'Your email app opened with the request. Send it to complete it.',
     'team.over': 'ABOUT US',
     'team.title': 'The team behind Innova Carty',
