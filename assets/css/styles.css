@@ -236,7 +236,6 @@ ul, ol { list-style: none; }
 .check input { width: 18px; height: 18px; accent-color: var(--secondary); }
 .form .btn { align-self: flex-start; }
 .form__ok { color: var(--secondary); font-weight: 500; }
-.form__err { color: var(--error); font-weight: 500; }
 .footer__social { display: inline-flex; gap: 14px; }
 .footer__social a { text-transform: capitalize; }
 

@@ -22,9 +22,9 @@ npx serve .
 
 ## Formulario de demo (US02)
 
-Si `demoFormEndpoint` tiene una URL, el formulario envía la solicitud por `POST` en JSON y solo muestra el mensaje de éxito cuando el servidor responde bien; si falla, muestra un mensaje de error. Si está vacío, abre el correo del visitante con la solicitud dirigida a `contactEmail`, de modo que ninguna solicitud se pierde.
+Si `demoFormEndpoint` tiene una URL, el formulario muestra el mensaje de éxito al instante y envía la solicitud por `POST` en segundo plano. Si el envío falla, la solicitud queda guardada en el navegador y se reenvía en la siguiente visita. Si `demoFormEndpoint` está vacío, abre el correo del visitante con la solicitud dirigida a `contactEmail`, de modo que ninguna solicitud se pierde.
 
-El endpoint actual es [FormSubmit](https://formsubmit.co), que reenvía cada solicitud por correo al equipo. La primera solicitud envía un correo de activación a esa dirección; hasta que se active, el formulario muestra el mensaje de error.
+El endpoint actual es [FormSubmit](https://formsubmit.co), que reenvía cada solicitud por correo al equipo. La primera solicitud envía un correo de activación a esa dirección, y FormSubmit no reenvía nada hasta que se active.
 
 ## Despliegue
 
