@@ -62,7 +62,7 @@
           <h1 data-i18n="hero.title">Compra inteligente.<br>Paga al instante.<br>Sin colas.</h1>
           <p class="hero__lead" data-i18n="hero.lead">Innova Carty lee cada producto que pones en el carrito, controla tu presupuesto en tiempo real y te deja pagar con un código QR desde el mismo carrito.</p>
           <div class="hero__actions">
-            <a class="btn lg on-dark" href="#app"><span class="ms" aria-hidden="true">smartphone</span> <span data-i18n="cta.app">Descarga la app</span></a>
+            <a class="btn lg on-dark" href="#app" data-app-link><span class="ms" aria-hidden="true">smartphone</span> <span data-i18n="cta.app">Descarga la app</span></a>
             <a class="btn lg ghost" href="#contact"><span class="ms" aria-hidden="true">storefront</span> <span data-i18n="cta.store">Tengo un supermercado</span></a>
           </div>
           <a class="hero__link" href="#product"><span data-i18n="cta.discover">Conocer la solución</span> <span class="ms" aria-hidden="true">arrow_downward</span></a>
@@ -99,7 +99,7 @@
       </div>
     </section>
 
-    <section class="metrics" aria-label="Resultados esperados">
+    <section class="metrics" aria-label="Metas del piloto">
       <div class="container metrics__grid">
         <div><strong class="num">−30%</strong><span data-i18n="m1">tiempo de espera en caja</span></div>
         <div><strong class="num">&lt; 60 s</strong><span data-i18n="m2">del QR a la salida autorizada</span></div>
@@ -141,11 +141,11 @@
           <article class="card benefit" id="seg-shoppers" role="tabpanel" aria-labelledby="tab-shoppers">
             <span class="chip chip--info"><span class="ms" aria-hidden="true">person</span> <span data-i18n="ben.tab1">Para compradores</span></span>
             <ul class="features">
-              <li><span class="tile"><span class="ms" aria-hidden="true">timer</span></span><div><h3 data-i18n="b1.t">Sin colas en caja</h3><p data-i18n="b1.d">Ahorra de 15 a 20 minutos por visita.</p></div></li>
+              <li><span class="tile"><span class="ms" aria-hidden="true">timer</span></span><div><h3 data-i18n="b1.t">Sin colas en caja</h3><p data-i18n="b1.d">Meta del piloto: ahorrar de 15 a 20 minutos por visita.</p></div></li>
               <li><span class="tile"><span class="ms" aria-hidden="true">account_balance_wallet</span></span><div><h3 data-i18n="b2.t">Presupuesto en vivo</h3><p data-i18n="b2.d">Ve tu total actualizado después de cada producto.</p></div></li>
               <li><span class="tile"><span class="ms" aria-hidden="true">receipt_long</span></span><div><h3 data-i18n="b3.t">Comprobantes digitales</h3><p data-i18n="b3.d">Cada compra queda guardada en la app.</p></div></li>
             </ul>
-            <a class="btn filled" href="#app"><span class="ms" aria-hidden="true">download</span> <span data-i18n="cta.app">Descarga la app</span></a>
+            <a class="btn filled" href="#app" data-app-link><span class="ms" aria-hidden="true">download</span> <span data-i18n="cta.app">Descarga la app</span></a>
           </article>
           <article class="card benefit" id="seg-stores" role="tabpanel" aria-labelledby="tab-stores">
             <span class="chip chip--ok"><span class="ms" aria-hidden="true">storefront</span> <span data-i18n="ben.tab3">Para operadores de tienda</span></span>
@@ -184,11 +184,12 @@
         <div>
           <span class="overline" data-i18n="app.over">APP PARA COMPRADORES</span>
           <h2 data-i18n="app.title">Tu historial y tus comprobantes en el bolsillo</h2>
-          <p class="muted" data-i18n="app.lead">Vincula el carrito con un toque, sigue tu presupuesto y guarda cada comprobante. La app móvil estará disponible en las tiendas muy pronto.</p>
+          <p class="muted" data-i18n="app.lead">Vincula el carrito con un toque, sigue tu presupuesto y guarda cada comprobante. Descarga la versión de prueba para Android; pronto estará en Google Play y App Store.</p>
         </div>
         <div class="stores">
-          <a class="store" href="#app" aria-disabled="true"><span class="ms" aria-hidden="true">shop</span><span><small data-i18n="app.soon">Próximamente en</small><b>Google Play</b></span></a>
-          <a class="store" href="#app" aria-disabled="true"><span class="ms" aria-hidden="true">phone_iphone</span><span><small data-i18n="app.soon">Próximamente en</small><b>App Store</b></span></a>
+          <a class="store store--ready" href="#app" data-app-link target="_blank" rel="noopener"><span class="ms" aria-hidden="true">android</span><span><small data-i18n="app.apk.small">Versión de prueba</small><b data-i18n="app.apk">Descargar APK</b></span></a>
+          <span class="store store--soon" aria-disabled="true"><span class="ms" aria-hidden="true">shop</span><span><small data-i18n="app.soon">Próximamente en</small><b>Google Play</b></span></span>
+          <span class="store store--soon" aria-disabled="true"><span class="ms" aria-hidden="true">phone_iphone</span><span><small data-i18n="app.soon">Próximamente en</small><b>App Store</b></span></span>
         </div>
       </div>
     </section>
@@ -217,7 +218,8 @@
           <label class="check"><input type="checkbox" name="privacy" required> <span data-i18n="f.privacy">Acepto la <a href="privacy.html">Política de Privacidad</a></span></label>
           <small class="err-text" id="privacy-err" data-i18n="f.privacy.err">Debes aceptar la Política de Privacidad</small>
           <button class="btn cta lg" type="submit"><span class="ms" aria-hidden="true">send</span> <span data-i18n="cta.demo2">Solicitar demostración</span></button>
-          <p class="form__ok" role="status" hidden data-i18n="f.ok">¡Gracias! Te contactaremos en menos de 48 horas.</p>
+          <p class="form__ok" role="status" hidden data-i18n="f.ok">¡Gracias! Recibimos tu solicitud y te contactaremos en menos de 48 horas.</p>
+          <p class="form__err" role="alert" hidden data-i18n="f.fail">No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por correo.</p>
         </form>
       </div>
     </section>
@@ -252,12 +254,13 @@
         <p data-i18n="ft.tag">Compra inteligente, pago instantáneo. Carritos IoT para los supermercados modernos del Perú.</p>
       </div>
       <nav aria-label="Producto"><b data-i18n="ft.product">Producto</b><a href="#how-it-works" data-i18n="nav.how">Cómo funciona</a><a href="#contact" data-i18n="nav.stores">Para supermercados</a><a href="#product" data-i18n="ft.video">Video del producto</a></nav>
-      <nav aria-label="Empresa"><b data-i18n="ft.company">Empresa</b><a href="#team" data-i18n="ft.about">Sobre el equipo</a><a href="#contact" data-i18n="ft.contact">Contacto</a><a href="https://innova-carty-web-app.vercel.app" data-webapp-link data-i18n="ft.console">Consola de operaciones</a></nav>
+      <nav aria-label="Empresa"><b data-i18n="ft.company">Empresa</b><a href="#team" data-i18n="ft.about">Sobre el equipo</a><a href="#contact" data-i18n="ft.contact">Contacto</a><a href="https://innova-carty-web-app.vercel.app" data-webapp-link data-i18n="ft.console">Consola de operaciones (personal de tienda)</a></nav>
       <nav aria-label="Legal"><b>Legal</b><a href="terms.html" data-i18n="ft.terms">Términos y Condiciones</a><a href="privacy.html" data-i18n="ft.privacy">Política de Privacidad</a></nav>
     </div>
     <div class="container footer__bottom">
       <span>© 2026 Innova Carty Tech S.A.C. · Lima, Perú</span>
-      <a href="mailto:contacto@innovacarty.pe" class="footer__mail"><span class="ms" aria-hidden="true">mail</span> contacto@innovacarty.pe</a>
+      <nav class="footer__social" aria-label="Redes sociales" hidden></nav>
+      <a href="mailto:contacto@innovacarty.pe" class="footer__mail" data-contact-mail><span class="ms" aria-hidden="true">mail</span> <span>contacto@innovacarty.pe</span></a>
     </div>
   </footer>
 

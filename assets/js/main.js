@@ -32,8 +32,29 @@
   const saved = storage.get('ic-lang');
   if (saved === 'en') setLang('en');
 
-  // ---- Links to the Web App ----
+  // ---- Links to the Web App and to the test build of the mobile app ----
   $$('[data-webapp-link]').forEach((a) => { a.href = cfg.webAppUrl; });
+  if (cfg.appDownloadUrl) $$('[data-app-link]').forEach((a) => { a.href = cfg.appDownloadUrl; });
+
+  // ---- Contact mailbox and social networks ----
+  $$('[data-contact-mail]').forEach((a) => {
+    a.href = `mailto:${cfg.contactEmail}`;
+    const label = $('span:last-child', a);
+    if (label) label.textContent = cfg.contactEmail;
+  });
+  const social = $('.footer__social');
+  const networks = Object.entries(cfg.socialLinks || {}).filter(([, url]) => url);
+  if (social && networks.length) {
+    networks.forEach(([name, url]) => {
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = name;
+      social.append(a);
+    });
+    social.hidden = false;
+  }
 
   // ---- Toast ----
   const toastEl = $('.toast');
@@ -99,8 +120,8 @@
     });
   }
 
-  // ---- Store badges (app not published yet) ----
-  $$('.store').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast(t('toast.store')); }));
+  // ---- Store badges (the app is not in the stores yet) ----
+  $$('.store--soon').forEach((badge) => badge.addEventListener('click', () => toast(t('toast.store'))));
 
   // ---- Request-a-demo form ----
   const form = $('#demo-form');
@@ -127,13 +148,39 @@
       first.focus();
       return;
     }
-    // No backend in Sprint 1: keep the lead locally so the flow can be demoed end to end.
-    const lead = Object.fromEntries(new FormData(form));
-    const leads = JSON.parse(storage.get('ic-leads') || '[]');
-    leads.push({ ...lead, createdAt: new Date().toISOString() });
-    storage.set('ic-leads', JSON.stringify(leads));
-    form.reset();
-    $('.form__ok', form).hidden = false;
-    toast($('.form__ok', form).textContent);
+    const { privacy, ...lead } = Object.fromEntries(new FormData(form));
+    const ok = $('.form__ok', form);
+    const fail = $('.form__err', form);
+    ok.hidden = true;
+    fail.hidden = true;
+
+    // Without an endpoint, the request goes out through the visitor's email app (nothing is lost silently).
+    if (!cfg.demoFormEndpoint) {
+      const body = Object.entries(lead).map(([key, value]) => `${key}: ${value}`).join('\n');
+      window.location.href = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent(`Solicitud de demo - ${lead.company}`)}&body=${encodeURIComponent(body)}`;
+      toast(t('f.mail'));
+      return;
+    }
+
+    const button = $('button[type="submit"]', form);
+    button.disabled = true;
+    fetch(cfg.demoFormEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...lead, _subject: `Solicitud de demo - ${lead.company}`, sentAt: new Date().toISOString() }),
+    })
+      .then((res) => res.json().catch(() => ({})).then((data) => {
+        if (!res.ok || data.success === false || data.success === 'false') throw new Error(data.message || `HTTP ${res.status}`);
+      }))
+      .then(() => {
+        form.reset();
+        ok.hidden = false;
+        toast(ok.textContent);
+      })
+      .catch(() => {
+        fail.hidden = false;
+        toast(fail.textContent);
+      })
+      .finally(() => { button.disabled = false; });
   });
 })();

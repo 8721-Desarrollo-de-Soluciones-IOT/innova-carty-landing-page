@@ -206,6 +206,9 @@ ul, ol { list-style: none; }
 .store .ms { font-size: 30px; }
 .store small { display: block; font-size: 11px; opacity: .8; }
 .store b { font-size: 17px; }
+.store--ready { background: var(--secondary); }
+.store--soon { background: #CBD2D9; color: #52606D; cursor: default; }
+.store--soon:hover { background: #CBD2D9; transform: none; box-shadow: none; }
 
 .contact { display: flex; gap: 64px; align-items: flex-start; }
 .contact__copy { width: 420px; flex: none; display: flex; flex-direction: column; gap: 16px; }
@@ -233,6 +236,9 @@ ul, ol { list-style: none; }
 .check input { width: 18px; height: 18px; accent-color: var(--secondary); }
 .form .btn { align-self: flex-start; }
 .form__ok { color: var(--secondary); font-weight: 500; }
+.form__err { color: var(--error); font-weight: 500; }
+.footer__social { display: inline-flex; gap: 14px; }
+.footer__social a { text-transform: capitalize; }
 
 .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 20px; }
 .team li { width: 150px; }
