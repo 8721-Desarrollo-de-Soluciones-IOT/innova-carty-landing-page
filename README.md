@@ -9,9 +9,9 @@ Sitio estático de Innova Carty (HTML5, CSS3 y JavaScript sin frameworks), basad
 | `index.html` | Página principal: hero, métricas, cómo funciona, beneficios por segmento, producto, app, formulario de demo + FAQ, equipo. |
 | `terms.html`, `privacy.html` | Páginas legales (SEO 5.2.3-C). |
 | `assets/css/styles.css` | Tokens de diseño y estilos responsive (desktop 1440 px, tablet, mobile 390 px). |
-| `assets/js/config.js` | URL de la Web App y del video del producto. |
+| `assets/js/config.js` | URL de la Web App, del video del producto, de la versión de prueba de la app móvil (APK), del endpoint del formulario de demo, del correo de contacto y de las redes sociales. |
 | `assets/js/i18n.js` | Textos en inglés; el español está en el HTML. |
-| `assets/js/main.js` | Cambio de idioma, menú móvil, pestañas de beneficios, validación del formulario. |
+| `assets/js/main.js` | Cambio de idioma, menú móvil, pestañas de beneficios, enlaces de descarga de la app, validación y envío del formulario de demo. |
 | `assets/fonts/` | Inter, Roboto y Material Symbols incluidas en el repo. |
 
 ## Ejecutar en local
@@ -19,6 +19,12 @@ Sitio estático de Innova Carty (HTML5, CSS3 y JavaScript sin frameworks), basad
 ```bash
 npx serve .
 ```
+
+## Formulario de demo (US02)
+
+Si `demoFormEndpoint` tiene una URL, el formulario envía la solicitud por `POST` en JSON y solo muestra el mensaje de éxito cuando el servidor responde bien; si falla, muestra un mensaje de error. Si está vacío, abre el correo del visitante con la solicitud dirigida a `contactEmail`, de modo que ninguna solicitud se pierde.
+
+El endpoint actual es [FormSubmit](https://formsubmit.co), que reenvía cada solicitud por correo al equipo. La primera solicitud envía un correo de activación a esa dirección; hasta que se active, el formulario muestra el mensaje de error.
 
 ## Despliegue
 
