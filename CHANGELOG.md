@@ -7,6 +7,7 @@
 - Optional social network links in the footer (`socialLinks` in `config.js`).
 
 ### Changed
+- "Get the app" buttons and the "Download APK" badge download the `.apk` of the latest mobile app release directly instead of opening the releases page, which stays as fallback (`appRepo` in `config.js`).
 - The demo form sends the request to `demoFormEndpoint` in the background and confirms it right away; a failed send is retried on the next visit. Without an endpoint it opens the visitor's email app. Before, it only saved the request in the browser (US02).
 - Google Play and App Store badges look disabled while the app is not in the stores.
 - Impact figures are labeled as pilot goals.
