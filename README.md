@@ -9,7 +9,7 @@ Sitio estático de Innova Carty (HTML5, CSS3 y JavaScript sin frameworks), basad
 | `index.html` | Página principal: hero, métricas, cómo funciona, beneficios por segmento, producto, app, formulario de demo + FAQ, equipo. |
 | `terms.html`, `privacy.html` | Páginas legales (SEO 5.2.3-C). |
 | `assets/css/styles.css` | Tokens de diseño y estilos responsive (desktop 1440 px, tablet, mobile 390 px). |
-| `assets/js/config.js` | URL de la Web App, del video del producto, de la versión de prueba de la app móvil (APK), del endpoint del formulario de demo, del correo de contacto y de las redes sociales. |
+| `assets/js/config.js` | URL de la Web App, del video del producto, repositorio de la app móvil cuyo último release trae el APK (`appRepo`, se descarga directo) y página de releases de respaldo, del endpoint del formulario de demo, del correo de contacto y de las redes sociales. |
 | `assets/js/i18n.js` | Textos en inglés; el español está en el HTML. |
 | `assets/js/main.js` | Cambio de idioma, menú móvil, pestañas de beneficios, enlaces de descarga de la app, validación y envío del formulario de demo. |
 | `assets/fonts/` | Inter, Roboto y Material Symbols incluidas en el repo. |

@@ -34,7 +34,21 @@
 
   // ---- Links to the Web App and to the test build of the mobile app ----
   $$('[data-webapp-link]').forEach((a) => { a.href = cfg.webAppUrl; });
-  if (cfg.appDownloadUrl) $$('[data-app-link]').forEach((a) => { a.href = cfg.appDownloadUrl; });
+  const setAppLinks = (url, download) => $$('[data-app-link]').forEach((a) => {
+    a.href = url;
+    if (download) a.setAttribute('download', '');
+  });
+  if (cfg.appDownloadUrl) setAppLinks(cfg.appDownloadUrl, false);
+  // Point the buttons straight at the .apk of the latest release, so a click starts the download.
+  if (cfg.appRepo) {
+    fetch(`https://api.github.com/repos/${cfg.appRepo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then((release) => {
+        const apk = (release.assets || []).find((asset) => /\.apk$/i.test(asset.name));
+        if (apk) setAppLinks(apk.browser_download_url, true);
+      })
+      .catch(() => { /* keep the releases page as fallback */ });
+  }
 
   // ---- Contact mailbox and social networks ----
   $$('[data-contact-mail]').forEach((a) => {
